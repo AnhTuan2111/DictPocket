@@ -206,7 +206,7 @@ public final class MainView
         {
             useNmt.getStyleClass().add("nmt-toggle");
             useNmt.setGraphic(PixelIcons.small("chip"));
-            useNmt.setTooltip(new Tooltip("Chạy một mô hình dịch máy 98 MB ngay trên máy bạn. "
+            useNmt.setTooltip(new Tooltip("Chạy mô hình AI dịch câu (98 MB) ngay trên máy bạn. "
                     + "Không cần mạng, nhưng đây là AI chứ không phải tra từ điển."));
             useNmt.setOnAction(e -> onNmtToggled());
             Region spacer = new Region();
@@ -317,7 +317,7 @@ public final class MainView
     // ------------------------------------------------------------------ tra cứu
 
     // Người dùng chủ động tra (Enter, bấm vào kết quả hay gợi ý): tra rồi ghi vào lịch sử. Đổi chế độ hay
-    // chạy lại sau khi bật/tắt nguồn thì không ghi, kẻo cùng một câu bị ghi nhiều lần.
+    // chạy lại sau khi bật, tắt nguồn thì không ghi, kẻo cùng một câu bị ghi nhiều lần.
     private void search()
     {
         run();
@@ -388,7 +388,7 @@ public final class MainView
         resultHolder.getChildren().setAll(content);
         // Kết quả mới thì xem từ đầu
         resultScroll.setVvalue(0);
-        status.setText(String.format(Locale.ROOT, "%s · %,d mục từ · %,d khoá · tra trong %.1f ms", mode.label,
+        status.setText(String.format(Locale.ROOT, "%s · %,d mục từ · %,d khoá tra cứu · tra trong %.1f ms", mode.label,
                 ctx.pack().entryCount(), ctx.pack().keyCount(), ms));
     }
 
@@ -416,7 +416,7 @@ public final class MainView
         {
             VBox box = new VBox(6);
             box.getChildren().add(ResultRenderer
-                    .message("\"" + query + "\" là một câu, không phải một từ — đã tự chuyển sang dịch câu."));
+                    .message("\"" + query + "\" là một câu, không phải một từ, nên bên dưới là bản dịch cả câu."));
             box.getChildren().add(translateSentence(query));
             return box;
         }
@@ -454,8 +454,8 @@ public final class MainView
         box.getChildren().add(ResultRenderer.translation(translated));
         box.getChildren().add(
                 ResultRenderer.note("Bản dịch trên do bộ luật ngữ pháp dựng ra: chọn nghĩa theo từ loại rồi sắp lại "
-                        + "trật tự tiếng Việt. Câu càng phức tạp thì càng dễ sai — đối chiếu phần "
-                        + "chú giải bên dưới, bấm ô có dấu ▾ để xem các nghĩa khác."));
+                        + "trật tự tiếng Việt. Câu càng phức tạp thì càng dễ sai, nên đối chiếu với phần "
+                        + "chú giải bên dưới; bấm ô có dấu ▾ để xem các nghĩa khác."));
         box.getChildren().add(ResultRenderer.renderGloss(segments));
         return box;
     }
@@ -534,9 +534,9 @@ public final class MainView
             VBox done = new VBox(10);
             done.getChildren().add(ResultRenderer.translation(task.getValue()));
             done.getChildren().add(
-                    ResultRenderer.note("Bản dịch này do một mô hình AI (opus-mt-en-vi, 98 MB) chạy ngay trên máy bạn "
-                            + "tạo ra — không qua mạng, nhưng đây là AI chứ không phải tra từ điển. "
-                            + "Bỏ tick ở góc trên để quay về bản dịch bằng luật."));
+                    ResultRenderer.note("Bản dịch này do mô hình AI opus-mt-en-vi (98 MB) tạo ra, chạy ngay trên máy "
+                            + "bạn và không qua mạng. Đây là AI chứ không phải tra từ điển. "
+                            + "Bỏ chọn ô \"Dùng mô hình AI trên máy\" để quay về bản dịch bằng luật."));
             done.getChildren().add(ResultRenderer.renderGloss(ctx.sentenceEngine().glossSegments(sentence)));
             box.getChildren().setAll(done);
             status.setText(String.format(Locale.ROOT, "Mô hình AI trên máy · %,d mục từ · dịch trong %.0f ms",

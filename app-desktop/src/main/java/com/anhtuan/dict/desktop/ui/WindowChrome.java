@@ -18,7 +18,7 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
-// Khung cửa sổ kiểu Win9x tự vẽ: thanh tiêu đề, nút thu nhỏ / phóng to / đóng, kéo và đổi cỡ.
+// Khung cửa sổ kiểu Win9x tự vẽ: thanh tiêu đề; các nút thu nhỏ, phóng to và đóng; kéo và đổi cỡ.
 // Thay cho khung hệ điều hành nên chỉ cần một lớp nhỏ, không thêm thư viện nào.
 public final class WindowChrome
 {

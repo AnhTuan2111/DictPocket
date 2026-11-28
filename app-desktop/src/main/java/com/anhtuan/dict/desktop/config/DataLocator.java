@@ -5,10 +5,10 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
-// Tìm thư mục dữ liệu (dict.pack cùng các file .idx), dừng ngay khi thấy dict.pack.
+// Tìm thư mục dữ liệu (dict.pack cùng các tệp .idx), dừng ngay khi thấy dict.pack.
 // Thứ tự: -Ddict.data, thư mục app/data cạnh bản cài, data/build khi chạy từ mã nguồn,
 // rồi ~/.offline-dict/data của người dùng.
-// Dữ liệu đi kèm bản cài phải xét TRƯỚC hai đường dẫn tương đối, vì chúng tính theo thư mục hiện hành
+// Dữ liệu đi kèm bản cài phải xét trước hai đường dẫn tương đối, vì chúng tính theo thư mục hiện hành
 // chứ không theo chỗ đặt ứng dụng: mở bản portable từ một cửa sổ lệnh đang đứng trong thư mục mã
 // nguồn sẽ đọc nhầm dữ liệu của mã nguồn mà không báo lỗi.
 public final class DataLocator

@@ -33,7 +33,7 @@ public final class NmtSupport
         }
     }
 
-    // Nạp mô hình mất vài trăm ms và ~300 MB RAM: chỉ gọi khi người dùng bật, và ngoài luồng giao diện
+    // Nạp mô hình mất vài trăm ms và khoảng 300 MB RAM: chỉ gọi khi người dùng bật, và ngoài luồng giao diện
     public static Optional<OnnxNmtEngine> load(Path dataDir)
     {
         try

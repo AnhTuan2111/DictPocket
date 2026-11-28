@@ -129,7 +129,7 @@ class HistoryStoreTest
     @DisplayName("an unwritable location does not break lookups, history stays in memory")
     void unwritableFileIsHarmless() throws IOException
     {
-        // Một thư mục nằm đúng chỗ file lịch sử nên không thể ghi vào được
+        // Một thư mục nằm ở chỗ của tệp lịch sử nên không thể ghi vào được
         Path file = tmp.resolve("history.tsv");
         Files.createDirectory(file);
         HistoryStore store = HistoryStore.open(file);

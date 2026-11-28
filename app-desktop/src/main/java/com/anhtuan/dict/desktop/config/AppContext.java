@@ -19,7 +19,7 @@ import java.util.Set;
 
 // Nơi duy nhất ráp các thành phần của ứng dụng bằng tay (composition root).
 // Không dùng Spring: chỉ có vài đối tượng và không cần transaction, web hay profile, trong khi Spring
-// thêm ~10 MB jar, 0,5-1,5 giây khởi động (độ trễ đầu tiên người dùng cảm nhận) và làm khó jlink/jpackage.
+// thêm khoảng 10 MB jar, 0,5-1,5 giây khởi động (độ trễ đầu tiên người dùng cảm nhận) và làm khó jlink/jpackage.
 // Ngoài DictApp, không chỗ nào khác biết đến lớp này.
 public final class AppContext implements AutoCloseable
 {
@@ -55,12 +55,12 @@ public final class AppContext implements AutoCloseable
         this.lookupService = new LookupService(pack, catalog);
         // Thiếu lex.bin thì app vẫn chạy, chỉ chọn nghĩa kém hơn
         this.lexicalPrior = LexicalPrior.openIfPresent(dataDir.resolve(LexiconFormat.FILE_NAME));
-        // Danh sách từ ghép phải đúng là bản sinh ra cùng lúc với index
+        // Danh sách từ ghép phải là bản sinh ra cùng lúc với index
         this.compounds = ViCompounds.loadIfPresent(dataDir.resolve(ViCompounds.FILE_NAME));
         this.reverseSearchService = new ReverseSearchService(pack, viIndex, viNoDiacIndex, trigramIndex, compounds,
                 lexicalPrior);
         this.reverseSearchService.setCatalog(catalog);
-        // Quét vùng KEYS một lần để lấy các từ mở đầu cụm, rẻ hơn giữ thêm một file riêng
+        // Quét vùng KEYS một lần để lấy các từ mở đầu cụm, rẻ hơn giữ thêm một tệp riêng
         this.phraseStarters = pack.multiWordStarters();
         this.glossEngine = new DictionaryGlossEngine(lookupService, phraseStarters, lexicalPrior);
         this.sentenceEngine = new RuleBasedTranslationEngine(glossEngine, lookupService, lexicalPrior);

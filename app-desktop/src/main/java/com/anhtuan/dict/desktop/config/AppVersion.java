@@ -26,7 +26,7 @@ public final class AppVersion
         }
         catch (IOException e)
         {
-            // Chạy từ IDE khi chưa build thì thiếu file, không phải lý do để app không chạy
+            // Chạy từ IDE khi chưa build thì thiếu tệp, không phải lý do để app không chạy
         }
         return p;
     }

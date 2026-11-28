@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 // Biến kết quả của dict-core thành Node JavaFX. Không dùng WebView: javafx-web kéo theo cả
-// WebKit (+35 MB đĩa, +40 MB RAM) chỉ để hiện văn bản có định dạng.
+// WebKit (thêm 35 MB đĩa, 40 MB RAM) chỉ để hiện văn bản có định dạng.
 // Mục từ vẽ bằng TextFlow, kết quả dịch câu vẽ bằng các "chip" trong FlowPane.
 final class ResultRenderer
 {
@@ -176,7 +176,7 @@ final class ResultRenderer
 
     private static Node renderExample(Example ex)
     {
-        String text = ex.hasTranslation() ? ex.en() + "   —   " + ex.vi() : ex.en();
+        String text = ex.hasTranslation() ? ex.en() + "   -   " + ex.vi() : ex.en();
         return styled(text, "example");
     }
 

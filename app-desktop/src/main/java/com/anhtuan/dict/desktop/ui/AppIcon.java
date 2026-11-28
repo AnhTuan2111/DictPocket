@@ -7,7 +7,7 @@ import javafx.stage.Stage;
 
 import java.io.InputStream;
 
-// Icon của cửa sổ (taskbar, Alt+Tab). Icon của bộ cài thì jpackage nhúng vào file .exe.
+// Icon của cửa sổ (taskbar, Alt+Tab). Icon của bộ cài thì jpackage nhúng vào tệp .exe.
 public final class AppIcon
 {
     // Mỗi cỡ là một ảnh vẽ riêng, không thu nhỏ từ ảnh lớn, để 16 px vẫn nét

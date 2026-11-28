@@ -179,7 +179,7 @@ public final class DictionaryGlossEngine implements TranslationEngine
         if (fw == null)
             return dictionary;
         String vi = fw.vi().isEmpty()
-                ? "(" + source.toLowerCase(java.util.Locale.ROOT) + " — tiếng Việt không cần dịch)"
+                ? "(" + source.toLowerCase(java.util.Locale.ROOT) + ": tiếng Việt, không cần dịch)"
                 : fw.vi();
         List<Candidate> out = new ArrayList<>(dictionary.size() + 1);
         out.add(new Candidate(source, vi, "từ chức năng", 2.0));
