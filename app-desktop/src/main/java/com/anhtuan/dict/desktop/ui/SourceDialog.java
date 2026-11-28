@@ -18,9 +18,10 @@ import javafx.stage.Window;
 
 import java.util.Locale;
 
-// Quản lý nguồn từ điển: bật / tắt / đổi thứ tự ưu tiên. Có hiệu lực ngay, không phải sinh lại
+// Quản lý nguồn từ điển: bật, tắt, đổi thứ tự ưu tiên. Có hiệu lực ngay, không phải sinh lại
 // dữ liệu vì mỗi mục từ trong pack mang sẵn sourceId, tắt một nguồn chỉ là một phép lọc.
-// Thêm nguồn mới thì phải chạy lại lệnh build, vì pack là file bất biến.
+// Thêm nguồn mới thì phải chạy lại lệnh build, vì pack là tệp bất biến. Bản cài không kèm dict-importer,
+// nên hộp thoại chỉ trỏ người dùng sang DEVELOPMENT.md.
 final class SourceDialog
 {
     private SourceDialog()
@@ -37,10 +38,10 @@ final class SourceDialog
         render(list, ctx, onChanged);
 
         Label note = new Label("""
-                Bật/tắt có hiệu lực ngay. Nguồn ở trên được ưu tiên: nghĩa của nó hiện trước.
+                Bật hoặc tắt nguồn thì có hiệu lực ngay. Nguồn ở trên được ưu tiên: nghĩa của nó hiện trước.
 
-                Thêm nguồn mới (một file .tsv hai cột: từ tiếng Anh <TAB> nghĩa tiếng Việt):
-                  ImporterMain build anhviet109K.txt data/build your-dictionary.tsv
+                Muốn thêm nguồn mới thì phải dựng lại dữ liệu từ mã nguồn, xem DEVELOPMENT.md trên trang GitHub \
+                của DictPocket.
                 """);
         note.getStyleClass().add("message");
         note.setWrapText(true);
@@ -89,7 +90,7 @@ final class SourceDialog
 
         if (!catalog.hasEnabled())
         {
-            Label warning = new Label("Đã tắt hết nguồn — ứng dụng đang dùng lại tất cả để màn hình không trống trơn.",
+            Label warning = new Label("Đã tắt hết nguồn, nên ứng dụng đang dùng lại tất cả để màn hình không trống trơn.",
                     PixelIcons.large("warn"));
             warning.getStyleClass().add("source-warning");
             warning.setWrapText(true);

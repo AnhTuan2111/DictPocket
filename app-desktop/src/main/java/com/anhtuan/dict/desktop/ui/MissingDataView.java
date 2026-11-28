@@ -16,7 +16,7 @@ public final class MissingDataView
 
     public static void show(Stage stage, String details)
     {
-        Label headline = new Label("Không tìm thấy dữ liệu từ điển. Hãy cài lại DictPocket.");
+        Label headline = new Label("Không tìm thấy dữ liệu từ điển, nên cần cài lại DictPocket.");
         headline.getStyleClass().add("headline-text");
         Label technical = new Label(details);
         technical.getStyleClass().add("technical");

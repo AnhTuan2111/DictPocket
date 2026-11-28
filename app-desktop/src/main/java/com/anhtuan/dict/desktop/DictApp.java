@@ -44,7 +44,7 @@ public final class DictApp extends Application
     @Override
     public void stop()
     {
-        // Đóng để các file mmap được giải phóng ngay
+        // Đóng để các tệp mmap được giải phóng ngay
         if (ctx != null)
         {
             ctx.close();

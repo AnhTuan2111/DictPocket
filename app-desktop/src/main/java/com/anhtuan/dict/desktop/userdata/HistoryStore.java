@@ -13,9 +13,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-// Lịch sử tra lưu trên máy người dùng, không gửi đi đâu. File văn bản thuần, mỗi dòng một lượt tra:
+// Lịch sử tra lưu trên máy người dùng, không gửi đi đâu. Tệp văn bản thuần, mỗi dòng một lượt tra:
 //   <giây epoch> TAB <chế độ> TAB <nội dung>
-// Chỉ ghi thêm vào cuối nên rất nhanh; xoá thì ghi lại cả file. Mọi lỗi đọc/ghi đều bị nuốt: mất lịch sử
+// Chỉ ghi thêm vào cuối nên rất nhanh; xoá thì ghi lại cả tệp. Mọi lỗi đọc/ghi đều bị nuốt: mất lịch sử
 // không đáng để app hỏng, khi đó lịch sử chỉ còn sống trong bộ nhớ đến lúc thoát.
 public final class HistoryStore
 {
@@ -24,7 +24,7 @@ public final class HistoryStore
     }
 
     private static final int MAX_ENTRIES = 1000;
-    // Chỉ dọn file khi vượt hẳn mức này, để không ghi lại cả file ở mỗi lượt tra
+    // Chỉ dọn tệp khi vượt hẳn mức này, để không ghi lại cả tệp ở mỗi lượt tra
     private static final int COMPACT_ABOVE = 2000;
     private static final int MAX_QUERY_CHARS = 5000;
 
@@ -201,7 +201,7 @@ public final class HistoryStore
         try
         {
             Files.createDirectories(file.toAbsolutePath().getParent());
-            // Ghi ra file tạm rồi đổi tên, để mất điện giữa chừng không làm hỏng lịch sử cũ
+            // Ghi ra tệp tạm rồi đổi tên, để mất điện giữa chừng không làm hỏng lịch sử cũ
             Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
             Files.writeString(tmp, sb.toString(), StandardCharsets.UTF_8);
             try
